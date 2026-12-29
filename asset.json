@@ -1,0 +1,42 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "windsor-chair",
+  "title": "Windsor chair",
+  "description": "An adjustable bow-back Windsor chair for Blender, painted green, in the American style of about 1800.",
+  "version": "1.0.0",
+  "type": "assembly",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/windsor-chair",
+  "tags": [
+    "1800s",
+    "antique",
+    "chair",
+    "furniture",
+    "painted",
+    "seat",
+    "windsor",
+    "wood"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  },
+  "dependencies": {
+    "open": {
+      "StoryUniverseStudio/paint-worn": "1.0.0",
+      "StoryUniverseStudio/wood-pine": "1.0.2"
+    },
+    "build": {
+      "StoryUniverseStudio/chair-seat": "1.0.0",
+      "StoryUniverseStudio/paint-worn": "1.0.0",
+      "StoryUniverseStudio/turned-part": "1.0.0"
+    }
+  },
+  "release_files": {
+    "Windsor chair - Hero.blend": {
+      "size": 52468760,
+      "sha256": "681ba8fc225363baffa72c29607ce16ea28863ab72f50aec9e948ee20c968196"
+    }
+  }
+}
