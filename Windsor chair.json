@@ -15,6 +15,12 @@
     },
     {"name": "Seat width", "as": "W", "default": 0.43, "min": 0.34, "max": 0.6, "unit": "m"}
   ],
+  "uses": {
+    "chair-seat": "github:StoryUniverseStudio/chair-seat",
+    "level-feet": "github:StoryUniverseStudio/level-feet",
+    "paint-worn": "github:StoryUniverseStudio/paint-worn",
+    "turned-part": "github:StoryUniverseStudio/turned-part"
+  },
   "parts": {"Chair seat": "chair-seat/Chair seat", "Turned part": "turned-part/Turned part", "Level feet": "level-feet/Level feet"},
   "materials": {"Green paint": "paint-worn/Worn paint", "Green paint end grain": "paint-worn/Worn paint"},
   "curves": {
