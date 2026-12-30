@@ -1,0 +1,264 @@
+{
+  "recipe": 1,
+  "name": "Windsor chair",
+  "size": 0.2,
+  "controls": [
+    {"name": "Seat height", "as": "S", "default": 0.438, "min": 0.3, "max": 0.75, "unit": "m", "about": "The top of the seat at its edge"},
+    {
+      "name": "Back height",
+      "as": "B",
+      "default": 0.512,
+      "min": 0.3,
+      "max": 0.85,
+      "unit": "m",
+      "about": "From the seat to the top of the bow"
+    },
+    {"name": "Seat width", "as": "W", "default": 0.43, "min": 0.34, "max": 0.6, "unit": "m"}
+  ],
+  "parts": {"Chair seat": "chair-seat/Chair seat", "Turned part": "turned-part/Turned part", "Level feet": "level-feet/Level feet"},
+  "materials": {"Green paint": "paint-worn/Worn paint", "Green paint end grain": "paint-worn/Worn paint"},
+  "curves": {
+    "Bamboo leg": {"from": "turned-part/Turned part"},
+    "Bamboo spindle": {"from": "turned-part/Turned part"},
+    "Bamboo stretcher": {"from": "turned-part/Turned part"},
+    "Plain rod": {"from": "turned-part/Turned part"},
+    "Bow line": {
+      "points": [
+        [
+          ["=W*-0.378", 0.061352, "=S+-0.034"],
+          ["=W*-0.358", 0.04424, "=S+-0.08"],
+          ["=W*-0.413", "=0.074+(B-0.00925)*0.16*0.372", "=S+(B-0.00925)*0.16"]
+        ],
+        [
+          ["=W*-0.47", "=0.074+(B-0.00925)*0.5*0.372", "=S+(B-0.00925)*0.5"],
+          ["=W*-0.47", "=0.074+(B-0.00925)*0.3*0.372", "=S+(B-0.00925)*0.3"],
+          ["=W*-0.47", "=0.074+(B-0.00925)*0.77*0.372", "=S+(B-0.00925)*0.77"]
+        ],
+        [
+          [0, "=0.074+(B-0.00925)*0.372", "=S+(B-0.00925)"],
+          ["=W*-0.285", "=0.074+(B-0.00925)*0.372", "=S+(B-0.00925)"],
+          ["=W*0.285", "=0.074+(B-0.00925)*0.372", "=S+(B-0.00925)"]
+        ],
+        [
+          ["=-(W*-0.47)", "=0.074+(B-0.00925)*0.5*0.372", "=S+(B-0.00925)*0.5"],
+          ["=-(W*-0.47)", "=0.074+(B-0.00925)*0.77*0.372", "=S+(B-0.00925)*0.77"],
+          ["=-(W*-0.47)", "=0.074+(B-0.00925)*0.3*0.372", "=S+(B-0.00925)*0.3"]
+        ],
+        [
+          ["=-(W*-0.378)", 0.061352, "=S+-0.034"],
+          ["=-(W*-0.413)", "=0.074+(B-0.00925)*0.16*0.372", "=S+(B-0.00925)*0.16"],
+          ["=-(W*-0.358)", 0.04424, "=S+-0.08"]
+        ]
+      ],
+      "resolution": 32
+    }
+  },
+  "pieces": [
+    {
+      "name": "seat",
+      "at": [0, 0, "=S"],
+      "part": "Chair seat",
+      "settings": {"Width": "=W", "Thickness": 0.046, "Sitting wear": 0.6},
+      "materials": {"Wood": "Green paint", "End grain": "Green paint end grain"}
+    },
+    {
+      "name": "front left leg",
+      "at": ["=W*-0.485", -0.225, -0.006],
+      "turn": [0, "=atan2(sqrt(pow(W*-0.3-W*-0.485, 2)+pow(0.1, 2)), S+-0.025--0.006)", "=atan2(0.1, W*-0.3-W*-0.485)"],
+      "part": "Turned part",
+      "settings": {
+        "Outline": {"curve": "Bamboo leg"},
+        "Length": "=sqrt(pow(W*-0.3-W*-0.485, 2)+pow(0.1, 2)+pow(S+-0.025--0.006, 2))",
+        "Width": 0.037,
+        "Edge wear": 0.6
+      },
+      "materials": {"Sides": "Green paint", "Ends": "Green paint end grain"},
+      "then": [{"part": "Level feet", "settings": {"Assembly": {"assembly": "itself"}}}]
+    },
+    {
+      "name": "front right leg",
+      "at": ["=W*0.485", -0.225, -0.006],
+      "turn": [0, "=atan2(sqrt(pow(W*0.3-W*0.485, 2)+pow(0.1, 2)), S+-0.025--0.006)", "=atan2(0.1, W*0.3-W*0.485)"],
+      "part": "Turned part",
+      "settings": {
+        "Outline": {"curve": "Bamboo leg"},
+        "Length": "=sqrt(pow(W*0.3-W*0.485, 2)+pow(0.1, 2)+pow(S+-0.025--0.006, 2))",
+        "Width": 0.037,
+        "Seed": 2,
+        "Edge wear": 0.6
+      },
+      "materials": {"Sides": "Green paint", "Ends": "Green paint end grain"},
+      "then": [{"part": "Level feet", "settings": {"Assembly": {"assembly": "itself"}}}]
+    },
+    {
+      "name": "back left leg",
+      "at": ["=W*-0.455", 0.222, -0.006],
+      "turn": [0, "=atan2(sqrt(pow(W*-0.27-W*-0.455, 2)+pow(-0.11, 2)), S+-0.025--0.006)", "=atan2(-0.11, W*-0.27-W*-0.455)"],
+      "part": "Turned part",
+      "settings": {
+        "Outline": {"curve": "Bamboo leg"},
+        "Length": "=sqrt(pow(W*-0.27-W*-0.455, 2)+pow(-0.11, 2)+pow(S+-0.025--0.006, 2))",
+        "Width": 0.037,
+        "Seed": 3,
+        "Edge wear": 0.6
+      },
+      "materials": {"Sides": "Green paint", "Ends": "Green paint end grain"},
+      "then": [{"part": "Level feet", "settings": {"Assembly": {"assembly": "itself"}}}]
+    },
+    {
+      "name": "back right leg",
+      "at": ["=W*0.455", 0.222, -0.006],
+      "turn": [0, "=atan2(sqrt(pow(W*0.27-W*0.455, 2)+pow(-0.11, 2)), S+-0.025--0.006)", "=atan2(-0.11, W*0.27-W*0.455)"],
+      "part": "Turned part",
+      "settings": {
+        "Outline": {"curve": "Bamboo leg"},
+        "Length": "=sqrt(pow(W*0.27-W*0.455, 2)+pow(-0.11, 2)+pow(S+-0.025--0.006, 2))",
+        "Width": 0.037,
+        "Seed": 4,
+        "Edge wear": 0.6
+      },
+      "materials": {"Sides": "Green paint", "Ends": "Green paint end grain"},
+      "then": [{"part": "Level feet", "settings": {"Assembly": {"assembly": "itself"}}}]
+    },
+    {
+      "name": "left stretcher",
+      "at": ["=W*-0.40915", -0.184, "=S*0.41+-0.01379"],
+      "turn": [
+        0,
+        "=atan2(sqrt(pow(W*-0.37915-W*-0.40915, 2)+pow(0.3609, 2)), S*0.41+-0.01379-(S*0.41+-0.01379))",
+        "=atan2(0.3609, W*-0.37915-W*-0.40915)"
+      ],
+      "part": "Turned part",
+      "settings": {
+        "Outline": {"curve": "Bamboo stretcher"},
+        "Length": "=sqrt(pow(W*-0.37915-W*-0.40915, 2)+pow(0.3609, 2)+pow(S*0.41+-0.01379-(S*0.41+-0.01379), 2))",
+        "Width": 0.0285,
+        "Seed": 11,
+        "Edge wear": 0.6
+      },
+      "materials": {"Sides": "Green paint", "Ends": "Green paint end grain"}
+    },
+    {
+      "name": "right stretcher",
+      "at": ["=W*0.40915", -0.184, "=S*0.41+-0.01379"],
+      "turn": [
+        0,
+        "=atan2(sqrt(pow(W*0.37915-W*0.40915, 2)+pow(0.3609, 2)), S*0.41+-0.01379-(S*0.41+-0.01379))",
+        "=atan2(0.3609, W*0.37915-W*0.40915)"
+      ],
+      "part": "Turned part",
+      "settings": {
+        "Outline": {"curve": "Bamboo stretcher"},
+        "Length": "=sqrt(pow(W*0.37915-W*0.40915, 2)+pow(0.3609, 2)+pow(S*0.41+-0.01379-(S*0.41+-0.01379), 2))",
+        "Width": 0.0285,
+        "Seed": 12,
+        "Edge wear": 0.6
+      },
+      "materials": {"Sides": "Green paint", "Ends": "Green paint end grain"}
+    },
+    {
+      "name": "middle stretcher",
+      "at": ["=W*-0.39415", -0.00355, "=S*0.41+-0.01379"],
+      "turn": [0, "=atan2(sqrt(pow(W*0.39415-W*-0.39415, 2)+pow(0, 2)), S*0.41+-0.01379-(S*0.41+-0.01379))", "=atan2(0, W*0.39415-W*-0.39415)"],
+      "part": "Turned part",
+      "settings": {
+        "Outline": {"curve": "Bamboo stretcher"},
+        "Length": "=sqrt(pow(W*0.39415-W*-0.39415, 2)+pow(0, 2)+pow(S*0.41+-0.01379-(S*0.41+-0.01379), 2))",
+        "Width": 0.0285,
+        "Seed": 13,
+        "Edge wear": 0.6
+      },
+      "materials": {"Sides": "Green paint", "Ends": "Green paint end grain"}
+    },
+    {
+      "name": "bow",
+      "part": "Turned part",
+      "settings": {
+        "Outline": {"curve": "Plain rod"},
+        "Width": 0.0185,
+        "Path": {"curve": "Bow line"},
+        "Seed": 21,
+        "Unevenness": 0.5,
+        "Out of round": 1,
+        "Edge wear": 0.7
+      },
+      "materials": {"Sides": "Green paint", "Ends": "Green paint end grain"}
+    },
+    {
+      "repeat": {
+        "each": ["a", "b", "c", "d", "e"],
+        "rows": [
+          [0.325, 0.1394977, 0.378, 0.804955, 0.139498],
+          [0.24375, 0.1644939, 0.2835, 0.906322, 0.164494],
+          [0.1625, 0.1790044, 0.189, 0.962133, 0.179004],
+          [0.08125, 0.1859292, 0.0945, 0.991164, 0.185929]
+        ]
+      },
+      "name": "spindle {n}",
+      "at": ["=W*-{a}", "{b}", "=S-0.02"],
+      "turn": [
+        0,
+        "=atan2(sqrt(pow(W*-{c}-W*-{a}, 2)+pow(0.074+((B-0.00925)*{d}+0.003)*0.372-{e}, 2)), S+((B-0.00925)*{d}+0.003)-(S-0.02))",
+        "=atan2(0.074+((B-0.00925)*{d}+0.003)*0.372-{e}, W*-{c}-W*-{a})"
+      ],
+      "part": "Turned part",
+      "settings": {
+        "Outline": {"curve": "Bamboo spindle"},
+        "Length": "=sqrt(pow(W*-{c}-W*-{a}, 2)+pow(0.074+((B-0.00925)*{d}+0.003)*0.372-{e}, 2)+pow(S+((B-0.00925)*{d}+0.003)-(S-0.02), 2))",
+        "Width": 0.0145,
+        "Seed": "{n+30}",
+        "Unevenness": 0.4,
+        "Edge wear": 0.6
+      },
+      "materials": {"Sides": "Green paint", "Ends": "Green paint end grain"}
+    },
+    {
+      "name": "spindle 5",
+      "at": [0, 0.187575, "=S-0.02"],
+      "turn": [
+        0,
+        "=atan2(sqrt(pow(0, 2)+pow(0.074+((B-0.00925)*0.999996+0.003)*0.372-0.187575, 2)), S+((B-0.00925)*0.999996+0.003)-(S-0.02))",
+        "=atan2(0.074+((B-0.00925)*0.999996+0.003)*0.372-0.187575, 0)"
+      ],
+      "part": "Turned part",
+      "settings": {
+        "Outline": {"curve": "Bamboo spindle"},
+        "Length": "=sqrt(pow(0, 2)+pow(0.074+((B-0.00925)*0.999996+0.003)*0.372-0.187575, 2)+pow(S+((B-0.00925)*0.999996+0.003)-(S-0.02), 2))",
+        "Width": 0.0145,
+        "Seed": 35,
+        "Unevenness": 0.4,
+        "Edge wear": 0.6
+      },
+      "materials": {"Sides": "Green paint", "Ends": "Green paint end grain"}
+    },
+    {
+      "repeat": {
+        "each": ["a", "b", "c", "d", "e"],
+        "rows": [
+          [0.08125, 0.1859292, 0.0945, 0.991164, 0.185929],
+          [0.1625, 0.1790044, 0.189, 0.962133, 0.179004],
+          [0.24375, 0.1644939, 0.2835, 0.906322, 0.164494],
+          [0.325, 0.1394977, 0.378, 0.804955, 0.139498]
+        ]
+      },
+      "name": "spindle {n+5}",
+      "at": ["=W*{a}", "{b}", "=S-0.02"],
+      "turn": [
+        0,
+        "=atan2(sqrt(pow(W*{c}-W*{a}, 2)+pow(0.074+((B-0.00925)*{d}+0.003)*0.372-{e}, 2)), S+((B-0.00925)*{d}+0.003)-(S-0.02))",
+        "=atan2(0.074+((B-0.00925)*{d}+0.003)*0.372-{e}, W*{c}-W*{a})"
+      ],
+      "part": "Turned part",
+      "settings": {
+        "Outline": {"curve": "Bamboo spindle"},
+        "Length": "=sqrt(pow(W*{c}-W*{a}, 2)+pow(0.074+((B-0.00925)*{d}+0.003)*0.372-{e}, 2)+pow(S+((B-0.00925)*{d}+0.003)-(S-0.02), 2))",
+        "Width": 0.0145,
+        "Seed": "{n+35}",
+        "Unevenness": 0.4,
+        "Edge wear": 0.6
+      },
+      "materials": {"Sides": "Green paint", "Ends": "Green paint end grain"}
+    }
+  ],
+  "ready_made": [{"name": "Windsor chair"}]
+}

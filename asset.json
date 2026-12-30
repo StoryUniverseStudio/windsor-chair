@@ -1,42 +1,61 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.4.0/asset.schema.json",
   "schema": 1,
   "name": "windsor-chair",
   "title": "Windsor chair",
   "description": "An adjustable bow-back Windsor chair for Blender, painted green, in the American style of about 1800.",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "assembly",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/windsor-chair",
-  "tags": [
-    "1800s",
-    "antique",
-    "chair",
-    "furniture",
-    "painted",
-    "seat",
-    "windsor",
-    "wood"
-  ],
+  "tags": ["1800s", "antique", "chair", "furniture", "painted", "seat", "windsor", "wood"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
-  },
+  "blender": {"tested": "5.3"},
   "dependencies": {
     "open": {
+      "StoryUniverseStudio/chair-seat": "1.0.0",
+      "StoryUniverseStudio/level-feet": "1.0.0",
       "StoryUniverseStudio/paint-worn": "1.0.0",
-      "StoryUniverseStudio/wood-pine": "1.0.2"
+      "StoryUniverseStudio/turned-part": "1.0.0"
     },
     "build": {
+      "StoryUniverseStudio/asset-format": "1.5.1",
       "StoryUniverseStudio/chair-seat": "1.0.0",
+      "StoryUniverseStudio/level-feet": "1.0.0",
       "StoryUniverseStudio/paint-worn": "1.0.0",
       "StoryUniverseStudio/turned-part": "1.0.0"
     }
   },
-  "release_files": {
-    "Windsor chair - Hero.blend": {
-      "size": 52468760,
-      "sha256": "681ba8fc225363baffa72c29607ce16ea28863ab72f50aec9e948ee20c968196"
-    }
+  "recipes": ["Windsor chair.json"],
+  "interface": {
+    "offers": [
+      {
+        "name": "Windsor chair",
+        "kind": "collection",
+        "file": "Windsor chair.blend",
+        "settings": [
+          {
+            "name": "Seat height",
+            "type": "number",
+            "unit": "m",
+            "default": 0.438,
+            "min": 0.3,
+            "max": 0.75,
+            "description": "The top of the seat at its edge"
+          },
+          {
+            "name": "Back height",
+            "type": "number",
+            "unit": "m",
+            "default": 0.512,
+            "min": 0.3,
+            "max": 0.85,
+            "description": "From the seat to the top of the bow"
+          },
+          {"name": "Seat width", "type": "number", "unit": "m", "default": 0.43, "min": 0.34, "max": 0.6},
+          {"name": "Shown", "type": "integer", "default": 1, "min": 0, "max": 1, "description": "0 hides all of it"}
+        ]
+      }
+    ]
   }
 }

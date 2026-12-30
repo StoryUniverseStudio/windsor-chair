@@ -7,12 +7,12 @@ An adjustable bow-back Windsor chair for Blender, painted green, in the American
 - **18 separate pieces:** seat, bow, nine spindles, four legs and three stretchers
 - **Real joints:** every leg and spindle reaches into the seat, whatever the size
 - **Level feet:** the slanted legs are cut flat where they meet the floor
-- **Three detail levels:** for 4K close-ups, normal shots and backgrounds
+- **Three detail levels:** for 4K close-ups, normal shots and backgrounds, built when you need them
 - **CC0:** free for anything, with no credit needed
 
 ## Quick start
 
-Some parts come from other repositories, so those folders have to sit beside this one. This gets everything, at the right versions:
+The parts and materials come from other repositories, so those folders have to sit beside this one. This gets everything, at the right versions:
 
 ```
 git clone https://github.com/StoryUniverseStudio/asset-format
@@ -20,14 +20,7 @@ git clone https://github.com/StoryUniverseStudio/windsor-chair
 python3 asset-format/asset_tool.py fetch windsor-chair
 ```
 
-Then append the collection **Windsor chair** from the file you need:
-
-| File | For | Faces |
-|---|---|---|
-| `Windsor chair - Hero.blend` | Close-ups | 1,334,010 |
-| `Windsor chair - Standard.blend` | Normal shots | 40,802 |
-| `Windsor chair - Background.blend` | Filling a scene | 2,672 |
-| `Windsor chair.blend` | Changing its size and shape | |
+Then link or append the **Windsor chair** collection from `Windsor chair.blend`. It has no scripts inside.
 
 Move or turn it with the empty called **Windsor chair**. Made and tested in Blender 5.3. Older versions haven't been tested.
 
@@ -56,21 +49,28 @@ The design is original, based on plain American furniture of about 1800. It isn'
 | Seat | [Chair seat](https://github.com/StoryUniverseStudio/chair-seat) |
 | Legs, spindles, stretchers and bow | [Turned part](https://github.com/StoryUniverseStudio/turned-part) |
 | Paint | [Worn paint](https://github.com/StoryUniverseStudio/paint-worn) |
-
-## Getting the big files
-
-`Windsor chair - Hero.blend` (52 MB) is attached to the [release](https://github.com/StoryUniverseStudio/windsor-chair/releases), and doesn't come with a clone. Either:
-
-- **Use the tool:** put [Asset format](https://github.com/StoryUniverseStudio/asset-format) beside this folder and run `python3 asset-format/asset_tool.py fetch windsor-chair`. It downloads the file and checks it.
-- **Or by hand:** download from the release, change the dots in the name back to spaces (`Windsor chair - Hero.blend`), and put it in this folder.
+| Flat feet | [Level feet](https://github.com/StoryUniverseStudio/level-feet) |
 
 ## Rebuilding it
 
-`python3 asset-format/asset_tool.py fetch windsor-chair --build` gets everything needed, using [Asset format](https://github.com/StoryUniverseStudio/asset-format). Then, from this folder, run:
+You only need this if you change the design. It's described in one file, `Windsor chair.json`, which lists the settings, the parts and where each piece goes. There are no scripts here. The shared compiler in [asset-format](https://github.com/StoryUniverseStudio/asset-format) builds the Blender files from it:
 
 ```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
+python3 asset-format/asset_tool.py fetch windsor-chair --build
+blender -b --factory-startup --python-exit-code 1 -P asset-format/compile.py -- "windsor-chair/Windsor chair.json" --make adjustable
 ```
+
+## Ready-made versions
+
+These are plain meshes that can't be adjusted, for finished scenes. They aren't stored here. Build one with `--make`, such as `--make "Windsor chair:Standard"`, or leave out `--make` to build everything.
+
+| Level | For | Faces |
+|---|---|---|
+| Hero | Close-ups | 1,334,010 |
+| Standard | Normal shots | 40,802 |
+| Background | Filling a scene | 2,672 |
+
+How recipes work is explained in [RECIPES.md](https://github.com/StoryUniverseStudio/asset-format/blob/v1.5.1/RECIPES.md).
 
 Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and other details are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
@@ -91,7 +91,7 @@ See [ambientCG's licence page](https://docs.ambientcg.com/license/) for their te
 
 This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https://www.anthropic.com/) (model ID `claude-opus-5-6`) in [Claude Code](https://claude.com/claude-code).
 
-- **What the AI did:** wrote the Blender Python scripts that generate the models and materials, rendered the previews and wrote this readme.
+- **What the AI did:** wrote the recipe, the parts and the program that builds it, rendered the previews and wrote this readme.
 - **What a person did:** directed the work, set the quality target and reviewed the results.
 - **What isn't from this process:** the texture images, which are ambientCG's work, as credited above.
 
@@ -101,4 +101,5 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **2.0.0:** now built from a recipe, `Windsor chair.json`, instead of its own scripts. The ready-made files are no longer stored here, because the recipe can build them. The old files and scripts are in version 1.0.0. The feet are now cut flat cleanly, without the thin lip they had
 - **1.0.0:** first version
