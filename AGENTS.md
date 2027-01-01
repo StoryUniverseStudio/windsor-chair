@@ -16,6 +16,7 @@ An adjustable bow-back Windsor chair for Blender, painted green, in the American
 
 - **Collection:** `Windsor chair`. Its empty has the same name, and every piece is its child.
 - **Origin:** on the floor, under the middle of the seat. Z is up.
+- **Places for a person:** `sitting place` is where the back of the hips goes, on top of the seat, and `seat front` is its front edge. Both follow the seat height. In a recipe, put a person on `sitting place`.
 - **The front faces -Y.**
 - **Objects:** `Windsor chair, <piece>`. For example, `Windsor chair, front left leg` and `Windsor chair, spindle 5`.
 - **Identical pieces share a mesh** in ready-made versions. Make one single-user before editing it.

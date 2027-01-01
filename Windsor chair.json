@@ -59,6 +59,10 @@
       "resolution": 32
     }
   },
+  "places": [
+    {"name": "sitting place", "at": [0, 0.16, "=S-0.016"]},
+    {"name": "seat front", "at": [0, -0.2, "=S-0.004"]}
+  ],
   "pieces": [
     {
       "name": "seat",
